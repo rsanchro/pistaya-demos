@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#114232" />
+  <title>PistaYa · Piloto 1 — Tablero de Cancha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7F4;
+      --surface: #FFFFFF;
+      --surface-2: #EEF1EC;
+      --ink: #141A16;
+      --ink-2: #4A554E;
+      --ink-3: #6C7770;
+      --border: rgba(20, 26, 22, 0.09);
+      --accent: #114232;
+      --accent-soft: #E4F0EA;
+      --accent-ink: #0D3528;
+      --warn-bg: #FEF3C7;
+      --warn-border: #D97706;
+      --warn-ink: #78350F;
+      --danger-bg: #FEE2E2;
+      --danger-border: #DC2626;
+      --danger-ink: #7F1D1D;
+      --navy: #1E3A8A;
+      --navy-dark: #172554;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E7EBE5;
+      color: var(--ink);
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overscroll-behavior: none;
+    }
+
+    .device-stage {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    @media (min-width: 520px) {
+      .device-stage { padding: 24px 16px; }
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      .app-shell {
+        min-height: 820px;
+        max-height: 880px;
+        height: 850px;
+        border-radius: 28px;
+        border: 1px solid rgba(20,26,22,0.14);
+        box-shadow: 0 20px 48px rgba(17, 24, 20, 0.14);
+        overflow: hidden;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--accent);
+      color: #F8FAF9;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: #86EFAC;
+    }
+
+    .hub-link {
+      color: rgba(248, 250, 249, 0.85);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 140ms var(--ease-out), transform 120ms var(--ease-out);
+      touch-action: manipulation;
+    }
+    .hub-link:active { transform: scale(0.97); background: rgba(255,255,255,0.18); }
+
+    /* Week segmented switch */
+    .week-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .week-btn {
+      border: none;
+      background: transparent;
+      color: rgba(248, 250, 249, 0.78);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 180ms var(--ease-out), color 180ms var(--ease-out), transform 120ms var(--ease-out);
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .week-btn.active {
+      background: #FFFFFF;
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+    .week-btn:active { transform: scale(0.98); }
+
+    /* Sport strip */
+    .sport-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 8px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .sport-bar::-webkit-scrollbar { display: none; }
+
+    .sport-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+    .sport-chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .sport-chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .sport-chip:active { transform: scale(0.96); }
+
+    /* Day strip */
+    .day-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 16px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .day-bar::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      min-width: 60px;
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background 150ms var(--ease-out), color 150ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+    .day-pill .d-short { font-size: 11px; font-weight: 500; }
+    .day-pill .d-num { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .day-pill:active { transform: scale(0.96); }
+
+    /* Main scroll list */
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 16px 16px 92px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .section-head span {
+      font-size: 13px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Timetable row */
+    .timetable {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .time-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: 12px;
+      border-right: 2px solid var(--border);
+      padding-right: 10px;
+    }
+    .time-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .time-dur {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), border-color 150ms var(--ease-out);
+      touch-action: manipulation;
+    }
+    .match-card:active { transform: scale(0.985); }
+    .match-card.is-cancelled {
+      opacity: 0.92;
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    .alert-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .alert-strip svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .alert-strip.warning { background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid rgba(217,119,6,0.22); }
+    .alert-strip.cancelled { background: var(--danger-bg); color: var(--danger-ink); border-bottom: 1px solid rgba(220,38,38,0.22); }
+
+    .card-body { padding: 12px; }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .sport-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-ink);
+    }
+    .sport-tag svg { width: 15px; height: 15px; }
+
+    .surface-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--ink-2);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .surface-tag svg { width: 12px; height: 12px; }
+
+    .match-title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .match-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .match-meta svg { width: 14px; height: 14px; color: var(--ink-3); flex-shrink: 0; }
+
+    /* Signature move: 2-team jersey split bar */
+    .jersey-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .jersey-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .jersey-pill.white {
+      background: #FFFFFF;
+      border: 1px solid rgba(20,26,22,0.16);
+      color: var(--ink);
+    }
+    .jersey-pill.navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .jersey-pill .j-left { display: inline-flex; align-items: center; gap: 5px; }
+    .jersey-pill svg { width: 14px; height: 14px; }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-3);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .joined-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    /* FAB */
+    .fab {
+      position: absolute;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 120ms var(--ease-out);
+      z-index: 15;
+    }
+    .fab svg { width: 18px; height: 18px; }
+    .fab:active { transform: scale(0.96); }
+
+    /* Detail view overlay */
+    .screen-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 220ms var(--ease-out);
+      pointer-events: none;
+    }
+    .screen-overlay.open {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .detail-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 110ms var(--ease-out);
+      flex-shrink: 0;
+    }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .detail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 16px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .big-alert {
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .big-alert.warning {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+    }
+    .big-alert.cancelled {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-ink);
+    }
+    .big-alert svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+    .big-alert strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .big-alert p { margin: 0; font-size: 13px; line-height: 1.4; }
+    .big-alert .a-time { font-size: 11px; opacity: 0.8; margin-top: 4px; display: block; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .info-item { display: flex; align-items: flex-start; gap: 8px; }
+    .info-item svg { width: 16px; height: 16px; color: var(--ink-3); flex-shrink: 0; margin-top: 2px; }
+
+    .rules-ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    /* Team selector */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .team-box {
+      border-radius: 12px;
+      padding: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 110ms var(--ease-out), border-color 150ms var(--ease-out);
+      touch-action: manipulation;
+    }
+    .team-box:active { transform: scale(0.97); }
+    .team-box.white-box { background: #FFFFFF; color: var(--ink); }
+    .team-box.navy-box { background: var(--navy); color: #FFFFFF; border-color: var(--navy-dark); }
+    .team-box.selected { border-color: #16A34A; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25); }
+    .team-box .tb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .team-box .tb-head svg { width: 22px; height: 22px; }
+    .team-box .tb-name { font-size: 14px; font-weight: 600; display: block; }
+    .team-box .tb-count { font-size: 12px; opacity: 0.85; font-variant-numeric: tabular-nums; }
+    .team-roster {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid currentColor;
+      border-top-color: rgba(128,128,128,0.22);
+      font-size: 11px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .peto-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .leave-btn {
+      margin-top: 10px;
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--danger-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Organizer simulator */
+    .org-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .org-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .org-btn:active { transform: scale(0.96); }
+    .org-btn.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: rgba(217,119,6,0.3); }
+    .org-btn.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: rgba(220,38,38,0.3); }
+
+    /* Chat */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      font-size: 13px;
+    }
+    .msg.alert {
+      background: var(--warn-bg);
+      border: 1px solid rgba(217,119,6,0.35);
+      color: var(--warn-ink);
+    }
+    .msg.cancel {
+      background: var(--danger-bg);
+      border: 1px solid rgba(220,38,38,0.35);
+      color: var(--danger-ink);
+    }
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      opacity: 0.85;
+    }
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .chat-input {
+      flex: 1;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .send-btn svg { width: 18px; height: 18px; }
+
+    /* Create modal sheet */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 20, 16, 0.45);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-height: 88%;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sheet-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .primary-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 78px;
+      background: #141A16;
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="device-stage">
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="brand"><span class="brand-dot"></span> PistaYa</div>
+          <a class="hub-link" href="../index.html">Pilotos</a>
+        </div>
+        <div class="week-switch" id="weekSwitch"></div>
+      </header>
+
+      <nav class="sport-bar" id="sportBar" aria-label="Deportes"></nav>
+      <div class="day-bar" id="dayBar" aria-label="Días"></div>
+
+      <section class="content-scroll">
+        <div class="section-head">
+          <h2 id="dayTitle">Partidos por hora</h2>
+          <span id="matchCount"></span>
+        </div>
+        <div class="timetable" id="matchList"></div>
+      </section>
+
+      <button class="fab" id="openCreateBtn" type="button">
+        <span id="fabIcon"></span> Crear partido
+      </button>
+
+      <!-- Detail Screen -->
+      <div class="screen-overlay" id="detailScreen" aria-hidden="true">
+        <div class="detail-header">
+          <button class="icon-btn" id="closeDetailBtn" type="button" aria-label="Volver"></button>
+          <div style="min-width:0">
+            <div id="detailTitle" style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+            <div id="detailSub" style="font-size:12px;color:var(--ink-2);"></div>
+          </div>
+        </div>
+        <div class="detail-scroll" id="detailBody"></div>
+        <form class="chat-form" id="chatForm">
+          <input class="chat-input" id="chatInput" type="text" placeholder="Escribe en el chat del partido" autocomplete="off" />
+          <button class="send-btn" type="submit" aria-label="Enviar" id="sendIcon"></button>
+        </form>
+      </div>
+
+      <!-- Create Match Sheet -->
+      <div class="sheet-backdrop" id="createSheet">
+        <div class="sheet">
+          <div class="sheet-head">
+            <h3>Publicar partido</h3>
+            <button class="icon-btn" id="closeCreateBtn" type="button" aria-label="Cerrar"></button>
+          </div>
+          <form id="createForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="fSport">Deporte</label>
+                <select id="fSport">
+                  <option value="futsal">Fútbol Sala</option>
+                  <option value="futbol7">Fútbol 7</option>
+                  <option value="baloncesto">Baloncesto</option>
+                  <option value="padel">Pádel</option>
+                  <option value="voley">Vóley</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fSurface">Tipo de pista</label>
+                <select id="fSurface">
+                  <option value="indoor">Interior (cubierta)</option>
+                  <option value="outdoor">Aire libre</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fTitle">Título del partido</label>
+              <input id="fTitle" type="text" placeholder="Fútbol Sala 5v5 amistoso" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="fTime">Hora</label>
+                <input id="fTime" type="time" value="20:00" required />
+              </div>
+              <div class="field">
+                <label for="fMax">Jugadores por equipo</label>
+                <input id="fMax" type="number" min="2" max="11" value="5" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fVenue">Instalación y pista</label>
+              <input id="fVenue" type="text" placeholder="Polideportivo La Chopera · Pista 2" required />
+            </div>
+            <div class="field">
+              <label for="fRules">Reglas (una por línea)</label>
+              <textarea id="fRules" rows="2" placeholder="Suela lisa, cambios cada 7 min"></textarea>
+            </div>
+            <p style="font-size:12px;color:var(--ink-2);margin:0 0 12px;">
+              Como organizador te encargas del alquiler de la cancha y puedes publicar alertas urgentes en el chat.
+            </p>
+            <button class="primary-btn" type="submit">Publicar en horario</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script>
+    const I = window.PISTA_ICONS;
+    let matches = window.PistaStore.load();
+    let state = { week: 'this', day: 'vie', sport: 'all', openMatchId: null };
+
+    document.getElementById('fabIcon').innerHTML = I.plus;
+    document.getElementById('closeDetailBtn').innerHTML = I.back;
+    document.getElementById('closeCreateBtn').innerHTML = I.close;
+    document.getElementById('sendIcon').innerHTML = I.send;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function renderWeekSwitch() {
+      const el = document.getElementById('weekSwitch');
+      el.innerHTML = window.PISTA_WEEKS.map(w => `
+        <button class="week-btn ${state.week === w.id ? 'active' : ''}" data-week="${w.id}" type="button">${w.label}</button>
+      `).join('');
+      el.querySelectorAll('.week-btn').forEach(b => b.addEventListener('click', () => {
+        state.week = b.dataset.week;
+        const wk = window.PISTA_WEEKS.find(x => x.id === state.week);
+        state.day = wk.days[0].id;
+        renderAll();
+      }));
+    }
+
+    function renderSports() {
+      const el = document.getElementById('sportBar');
+      el.innerHTML = window.PISTA_SPORTS.map(s => `
+        <button class="sport-chip ${state.sport === s.id ? 'active' : ''}" data-sport="${s.id}" type="button">
+          ${I[s.id] || ''}<span>${s.name}</span>
+        </button>
+      `).join('');
+      el.querySelectorAll('.sport-chip').forEach(b => b.addEventListener('click', () => {
+        state.sport = b.dataset.sport;
+        renderAll();
+      }));
+    }
+
+    function renderDays() {
+      const wk = window.PISTA_WEEKS.find(x => x.id === state.week);
+      const el = document.getElementById('dayBar');
+      el.innerHTML = wk.days.map(d => `
+        <button class="day-pill ${state.day === d.id ? 'active' : ''}" data-day="${d.id}" type="button">
+          <span class="d-short">${d.short}</span>
+          <span class="d-num">${d.num}</span>
+        </button>
+      `).join('');
+      el.querySelectorAll('.day-pill').forEach(b => b.addEventListener('click', () => {
+        state.day = b.dataset.day;
+        renderList();
+        renderDays();
+      }));
+    }
+
+    function renderList() {
+      const wk = window.PISTA_WEEKS.find(x => x.id === state.week);
+      const dayObj = wk.days.find(d => d.id === state.day);
+      document.getElementById('dayTitle').textContent = dayObj ? dayObj.full : 'Partidos';
+
+      const filtered = matches
+        .filter(m => m.week === state.week && m.day === state.day && (state.sport === 'all' || m.sport === state.sport))
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      document.getElementById('matchCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'partido' : 'partidos'}`;
+
+      const list = document.getElementById('matchList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-box">No hay partidos de este deporte para este día. Prueba otro deporte o crea uno nuevo.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(m => {
+        const alertHtml = m.alert ? `
+          <div class="alert-strip ${m.alert.level}">
+            ${m.alert.level === 'cancelled' ? I.cancel : I.rain}
+            <span>${m.alert.title}</span>
+          </div>` : '';
+        const joinedBadge = m.userTeam ? `<span class="joined-pill">Tu equipo: ${m.userTeam === 'white' ? 'Blanco' : 'Azul oscuro'}</span>` : `<span>Org: ${m.organizer}</span>`;
+        return `
+          <div class="match-row">
+            <div class="time-col">
+              <span class="time-val">${m.time}</span>
+              <span class="time-dur">${m.duration}</span>
+            </div>
+            <article class="match-card ${m.status === 'cancelled' ? 'is-cancelled' : ''}" data-id="${m.id}">
+              ${alertHtml}
+              <div class="card-body">
+                <div class="card-top">
+                  <span class="sport-tag">${I[m.sport]} ${window.PistaStore.getSportName(m.sport)}</span>
+                  <span class="surface-tag">${m.surface === 'indoor' ? I.indoor + ' Interior' : I.outdoor + ' Aire libre'}</span>
+                </div>
+                <h3 class="match-title">${m.title}</h3>
+                <div class="match-meta">${I.pin}<span>${m.venue}</span></div>
+                <div class="jersey-split">
+                  <div class="jersey-pill white"><span class="j-left">${I.jersey} Blanco</span><span>${m.teamWhite.length}/${m.maxPerTeam}</span></div>
+                  <div class="jersey-pill navy"><span class="j-left">${I.jersey} Azul osc.</span><span>${m.teamNavy.length}/${m.maxPerTeam}</span></div>
+                </div>
+                <div class="card-foot">
+                  ${joinedBadge}
+                  <span style="display:inline-flex;align-items:center;gap:4px;">${I.chat} ${m.chat.length}</span>
+                </div>
+              </div>
+            </article>
+          </div>`;
+      }).join('');
+
+      list.querySelectorAll('.match-card').forEach(card => {
+        card.addEventListener('click', () => openDetail(card.dataset.id));
+      });
+    }
+
+    function openDetail(id) {
+      state.openMatchId = id;
+      renderDetail();
+      const scr = document.getElementById('detailScreen');
+      scr.classList.add('open');
+      scr.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDetail() {
+      const scr = document.getElementById('detailScreen');
+      scr.classList.remove('open');
+      scr.setAttribute('aria-hidden', 'true');
+      state.openMatchId = null;
+      renderList();
+    }
+
+    function renderDetail() {
+      const m = matches.find(x => x.id === state.openMatchId);
+      if (!m) return;
+      document.getElementById('detailTitle').textContent = m.title;
+      document.getElementById('detailSub').textContent = `${window.PistaStore.getSportName(m.sport)} · ${m.time} (${m.duration})`;
+
+      const alertBlock = m.alert ? `
+        <div class="big-alert ${m.alert.level}">
+          ${m.alert.level === 'cancelled' ? I.cancel : I.rain}
+          <div>
+            <strong>${m.alert.title}</strong>
+            <p>${m.alert.message}</p>
+            <span class="a-time">Actualizado: ${m.alert.updatedAt}</span>
+          </div>
+        </div>` : '';
+
+      const body = document.getElementById('detailBody');
+      body.innerHTML = `
+        ${alertBlock}
+
+        <div class="panel">
+          <h3>Elige tu equipación <span>${m.teamWhite.length + m.teamNavy.length}/${m.maxPerTeam * 2} plazas</span></h3>
+          <div class="team-grid">
+            <button type="button" class="team-box white-box ${m.userTeam === 'white' ? 'selected' : ''}" data-join="white">
+              <div class="tb-head">${I.jersey}${m.userTeam === 'white' ? I.check : ''}</div>
+              <span class="tb-name">Equipo Blanco</span>
+              <span class="tb-count">${m.teamWhite.length} de ${m.maxPerTeam} jugadores</span>
+              <div class="team-roster">${m.teamWhite.join(', ') || 'Sin jugadores aún'}</div>
+            </button>
+            <button type="button" class="team-box navy-box ${m.userTeam === 'navy' ? 'selected' : ''}" data-join="navy">
+              <div class="tb-head">${I.jersey}${m.userTeam === 'navy' ? I.check : ''}</div>
+              <span class="tb-name">Azul oscuro</span>
+              <span class="tb-count">${m.teamNavy.length} de ${m.maxPerTeam} jugadores</span>
+              <div class="team-roster">${m.teamNavy.join(', ') || 'Sin jugadores aún'}</div>
+            </button>
+          </div>
+          <div class="peto-note">Venid directamente con camiseta blanca o azul oscuro para ir conjuntados. El organizador suele llevar petos de respaldo.</div>
+          ${m.userTeam ? `<button type="button" class="leave-btn" id="leaveMatchBtn">Salir de este partido</button>` : ''}
+        </div>
+
+        <div class="panel">
+          <h3>Cancha y reglas</h3>
+          <div class="info-list" style="margin-bottom:10px;">
+            <div class="info-item">${I.pin}<span><strong>${m.venue}</strong> · ${m.district} (${m.surface === 'indoor' ? 'Interior' : 'Aire libre'})</span></div>
+            <div class="info-item">${I.shield}<span><strong>Alquiler de cancha:</strong> ${m.courtNote}</span></div>
+          </div>
+          <ul class="rules-ul">${m.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+        </div>
+
+        <div class="panel">
+          <h3>Avisos de organizador (simulador)</h3>
+          <div class="org-tools">
+            <button type="button" class="org-btn warn" data-sim="rain">Avisar lluvia</button>
+            <button type="button" class="org-btn danger" data-sim="cancel">Cancelar partido</button>
+            <button type="button" class="org-btn" data-sim="clear">Confirmar pista seca</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Chat del partido <span>${m.chat.length} mensajes</span></h3>
+          <div class="chat-list">
+            ${m.chat.map(c => `
+              <div class="msg ${c.type}">
+                <div class="msg-head">
+                  <span>${c.sender}${c.role === 'organizer' ? ' · Organizador' : ''}</span>
+                  <span>${c.time}</span>
+                </div>
+                <div>${c.text}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll('[data-join]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const res = window.PistaStore.joinTeam(matches, m.id, btn.dataset.join);
+          if (!res.ok) return showToast(res.reason);
+          showToast(res.team === 'white' ? 'Apuntado con Equipo Blanco' : 'Apuntado con Equipo Azul oscuro');
+          renderDetail();
+        });
+      });
+
+      const leaveBtn = document.getElementById('leaveMatchBtn');
+      if (leaveBtn) {
+        leaveBtn.addEventListener('click', () => {
+          window.PistaStore.joinTeam(matches, m.id, null);
+          showToast('Has liberado tu plaza');
+          renderDetail();
+        });
+      }
+
+      body.querySelectorAll('[data-sim]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.PistaStore.triggerAlert(matches, m.id, btn.dataset.sim);
+          showToast('Aviso publicado en cabecera y chat');
+          renderDetail();
+        });
+      });
+    }
+
+    document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+
+    document.getElementById('chatForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      if (!state.openMatchId || !input.value.trim()) return;
+      window.PistaStore.addMessage(matches, state.openMatchId, input.value, 'normal');
+      input.value = '';
+      renderDetail();
+      const sc = document.getElementById('detailBody');
+      sc.scrollTop = sc.scrollHeight;
+    });
+
+    const sheet = document.getElementById('createSheet');
+    document.getElementById('openCreateBtn').addEventListener('click', () => sheet.classList.add('open'));
+    document.getElementById('closeCreateBtn').addEventListener('click', () => sheet.classList.remove('open'));
+    sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('open'); });
+
+    document.getElementById('createForm').addEventListener('submit', e => {
+      e.preventDefault();
+      window.PistaStore.createMatch(matches, {
+        sport: document.getElementById('fSport').value,
+        surface: document.getElementById('fSurface').value,
+        title: document.getElementById('fTitle').value,
+        time: document.getElementById('fTime').value,
+        maxPerTeam: document.getElementById('fMax').value,
+        venue: document.getElementById('fVenue').value,
+        district: 'Madrid',
+        rules: document.getElementById('fRules').value,
+        week: state.week,
+        day: state.day
+      });
+      sheet.classList.remove('open');
+      e.target.reset();
+      showToast('Partido creado y pista publicada');
+      renderAll();
+    });
+
+    function renderAll() {
+      renderWeekSwitch();
+      renderSports();
+      renderDays();
+      renderList();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
