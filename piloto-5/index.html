@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>PistaYa · Piloto 5 — Vestuario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EEF3F1;
+      --surface: #FFFFFF;
+      --slate: #0F172A;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --border: rgba(15, 23, 42, 0.1);
+      --emerald: #047857;
+      --emerald-soft: #ECFDF5;
+      --warn-bg: #FEF3C7;
+      --warn-ink: #78350F;
+      --warn-border: #D97706;
+      --danger-bg: #FEE2E2;
+      --danger-ink: #7F1D1D;
+      --danger-border: #DC2626;
+      --navy: #1E3A8A;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #DCE5E1;
+      color: var(--ink);
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overscroll-behavior: none;
+    }
+
+    .stage { min-height: 100dvh; display: flex; justify-content: center; align-items: flex-start; }
+    @media (min-width: 520px) { .stage { padding: 24px 16px; } }
+
+    .shell {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    @media (min-width: 520px) {
+      .shell {
+        min-height: 820px;
+        height: 850px;
+        border-radius: 28px;
+        border: 1px solid rgba(15,23,42,0.14);
+        box-shadow: 0 22px 50px rgba(0,0,0,0.14);
+        overflow: hidden;
+      }
+    }
+
+    /* Stadium slate header */
+    .hero-hdr {
+      background: var(--slate);
+      color: #F8FAFC;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
+      flex-shrink: 0;
+    }
+    .hh-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .brand { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+    .hub-a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .week-sel {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 0 10px;
+    }
+    .week-sel option { background: #FFFFFF; color: #0F172A; }
+
+    .rain-toggle {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .rain-toggle svg { width: 15px; height: 15px; }
+    .rain-toggle.active {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: var(--warn-border);
+      font-weight: 600;
+    }
+
+    /* Sport & Day rails */
+    .rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 16px 6px;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+    .chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip svg { width: 15px; height: 15px; }
+    .chip.active { background: var(--emerald); color: #FFFFFF; border-color: var(--emerald); }
+
+    .day-rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 16px 10px;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .day-rail::-webkit-scrollbar { display: none; }
+    .d-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d-btn.active { background: var(--slate); color: #FFFFFF; border-color: var(--slate); }
+
+    /* Locker cards with 1-tap jersey join right from the list */
+    .feed {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6px 16px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .locker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .lc-alert {
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lc-alert svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .lc-alert.warning { background: var(--warn-bg); color: var(--warn-ink); }
+    .lc-alert.cancelled { background: var(--danger-bg); color: var(--danger-ink); }
+
+    .lc-head {
+      padding: 14px 14px 10px;
+      cursor: pointer;
+    }
+    .lc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+    .lc-sport { display: inline-flex; align-items: center; gap: 5px; color: var(--emerald); font-weight: 600; }
+    .lc-sport svg { width: 14px; height: 14px; }
+    .lc-time { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .lc-head h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+    .lc-venue { font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 5px; }
+    .lc-venue svg { width: 13px; height: 13px; color: var(--ink-3); flex-shrink: 0; }
+
+    /* Signature move: direct 1-tap locker buttons on card */
+    .lc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #FAFCFB;
+    }
+    .quick-kit {
+      height: 40px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 100ms var(--ease-out);
+      font-variant-numeric: tabular-nums;
+    }
+    .quick-kit svg { width: 14px; height: 14px; }
+    .quick-kit:active { transform: scale(0.96); }
+    .quick-kit.w { background: #FFFFFF; color: var(--ink); border: 1.5px solid rgba(15,23,42,0.22); }
+    .quick-kit.n { background: var(--navy); color: #FFFFFF; border: 1.5px solid var(--navy); }
+    .quick-kit.sel { outline: 2px solid var(--emerald); outline-offset: 1px; }
+    .quick-chat {
+      width: 44px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-chat svg { width: 15px; height: 15px; }
+
+    .fab {
+      position: absolute;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      height: 50px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      cursor: pointer;
+      z-index: 15;
+    }
+    .fab svg { width: 17px; height: 17px; }
+
+    /* Detail view */
+    .detail {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 210ms var(--ease-out);
+      pointer-events: none;
+    }
+    .detail.open { transform: translateX(0); pointer-events: auto; }
+    .d-head {
+      background: var(--slate);
+      color: #FFFFFF;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn svg { width: 19px; height: 19px; }
+
+    .d-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+
+    .big-alert {
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .big-alert.warning { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+    .big-alert.cancelled { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-ink); }
+    .big-alert svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .big-alert strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .big-alert p { margin: 0; font-size: 12px; }
+
+    .sim-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .s-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .s-btn.w { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+    .s-btn.d { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-border); }
+
+    .chat-list { display: flex; flex-direction: column; gap: 8px; }
+    .c-msg { padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 13px; }
+    .c-msg.alert { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+    .c-msg.cancel { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-ink); }
+    .c-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; opacity: 0.78; margin-bottom: 3px; }
+
+    .chat-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .chat-bar input {
+      flex: 1;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 16px;
+    }
+    .chat-bar button {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: none;
+      background: var(--emerald);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .chat-bar button svg { width: 18px; height: 18px; }
+
+    .sheet-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+    }
+    .sheet-bg.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-height: 88%;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 10px;
+      font-family: inherit;
+      font-size: 16px;
+    }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-go {
+      width: 100%;
+      height: 46px;
+      border-radius: 10px;
+      border: none;
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 76px;
+      background: var(--slate);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <main class="shell">
+      <header class="hero-hdr">
+        <div class="hh-row">
+          <div class="brand">PistaYa · Vestuario</div>
+          <a class="hub-a" href="../index.html">Pilotos</a>
+        </div>
+        <div class="filter-row">
+          <select class="week-sel" id="weekSel" aria-label="Semana">
+            <option value="this">Esta semana</option>
+            <option value="next">Próxima semana</option>
+          </select>
+          <button class="rain-toggle" id="rainOnlyBtn" type="button"></button>
+        </div>
+      </header>
+
+      <nav class="rail" id="sportRail"></nav>
+      <div class="day-rail" id="dayRail"></div>
+
+      <section class="feed" id="feed"></section>
+
+      <button class="fab" id="openCreate" type="button"><span id="plusIc"></span> Crear partido</button>
+
+      <div class="detail" id="detailOv" aria-hidden="true">
+        <div class="d-head">
+          <button class="icon-btn" id="closeDetail" type="button" aria-label="Volver"></button>
+          <div style="min-width:0">
+            <div id="dTitle" style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+            <div id="dSub" style="font-size:12px;color:#94A3B8;"></div>
+          </div>
+        </div>
+        <div class="d-scroll" id="dBody"></div>
+        <form class="chat-bar" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Escribe en el chat del partido" autocomplete="off" />
+          <button type="submit" aria-label="Enviar" id="sendIc"></button>
+        </form>
+      </div>
+
+      <div class="sheet-bg" id="createBg">
+        <div class="sheet">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:16px;">Crear partido</h3>
+            <button class="s-btn" id="closeCreate" type="button">Cerrar</button>
+          </div>
+          <form id="createForm">
+            <div class="f-row">
+              <div class="field"><label for="vSport">Deporte</label><select id="vSport"><option value="futsal">Fútbol Sala</option><option value="futbol7">Fútbol 7</option><option value="baloncesto">Baloncesto</option><option value="padel">Pádel</option><option value="voley">Vóley</option></select></div>
+              <div class="field"><label for="vSurf">Pista</label><select id="vSurf"><option value="indoor">Interior</option><option value="outdoor">Aire libre</option></select></div>
+            </div>
+            <div class="field"><label for="vTitle">Título</label><input id="vTitle" type="text" placeholder="Fútbol Sala 5v5" required /></div>
+            <div class="f-row">
+              <div class="field"><label for="vTime">Hora</label><input id="vTime" type="time" value="20:00" required /></div>
+              <div class="field"><label for="vMax">Por equipo</label><input id="vMax" type="number" min="2" max="11" value="5" required /></div>
+            </div>
+            <div class="field"><label for="vVenue">Lugar</label><input id="vVenue" type="text" placeholder="Polideportivo La Chopera" required /></div>
+            <div class="field"><label for="vRules">Reglas</label><textarea id="vRules" rows="2" placeholder="Traer camiseta del color elegido"></textarea></div>
+            <button class="btn-go" type="submit">Publicar partido</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/data.js"></script>
+  <script>
+    const I = window.PISTA_ICONS;
+    let matches = window.PistaStore.load();
+    let st = { week: 'this', day: 'vie', sport: 'all', alertsOnly: false, openId: null };
+
+    document.getElementById('plusIc').innerHTML = I.plus;
+    document.getElementById('closeDetail').innerHTML = I.back;
+    document.getElementById('sendIc').innerHTML = I.send;
+
+    function toast(txt) {
+      const t = document.getElementById('toast');
+      t.textContent = txt;
+      t.classList.add('show');
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function renderControls() {
+      const rb = document.getElementById('rainOnlyBtn');
+      const alertCount = matches.filter(m => m.week === st.week && m.alert).length;
+      rb.innerHTML = `${I.rain} Avisos (${alertCount})`;
+      rb.classList.toggle('active', st.alertsOnly);
+
+      const sr = document.getElementById('sportRail');
+      sr.innerHTML = window.PISTA_SPORTS.map(s => `
+        <button class="chip ${st.sport === s.id ? 'active' : ''}" data-s="${s.id}" type="button">${I[s.id] || ''}${s.name}</button>
+      `).join('');
+      sr.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { st.sport = b.dataset.s; renderAll(); }));
+
+      const wk = window.PISTA_WEEKS.find(x => x.id === st.week);
+      const dr = document.getElementById('dayRail');
+      dr.style.display = st.alertsOnly ? 'none' : 'flex';
+      dr.innerHTML = wk.days.map(d => `
+        <button class="d-btn ${st.day === d.id ? 'active' : ''}" data-d="${d.id}" type="button">${d.short} ${d.num}</button>
+      `).join('');
+      dr.querySelectorAll('.d-btn').forEach(b => b.addEventListener('click', () => { st.day = b.dataset.d; renderControls(); renderFeed(); }));
+    }
+
+    function renderFeed() {
+      const box = document.getElementById('feed');
+      const items = matches.filter(m => {
+        if (m.week !== st.week) return false;
+        if (st.sport !== 'all' && m.sport !== st.sport) return false;
+        if (st.alertsOnly) return Boolean(m.alert);
+        return m.day === st.day;
+      }).sort((a, b) => a.time.localeCompare(b.time));
+
+      if (!items.length) {
+        box.innerHTML = `<div class="card" style="text-align:center;color:var(--ink-2);">${st.alertsOnly ? 'No hay partidos con avisos de lluvia o cancelación esta semana.' : 'Sin partidos para este deporte y día.'}</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map(m => `
+        <article class="locker-card">
+          ${m.alert ? `<div class="lc-alert ${m.alert.level}">${m.alert.level === 'cancelled' ? I.cancel : I.rain}<span>${m.alert.title}</span></div>` : ''}
+          <div class="lc-head" data-open="${m.id}">
+            <div class="lc-meta">
+              <span class="lc-sport">${I[m.sport]} ${window.PistaStore.getSportName(m.sport)} · ${m.surface === 'indoor' ? 'Interior' : 'Aire libre'}</span>
+              <span class="lc-time">${m.time} (${m.duration})</span>
+            </div>
+            <h3>${m.title}</h3>
+            <div class="lc-venue">${I.pin}<span>${m.venue} · Org: ${m.organizer}</span></div>
+          </div>
+          <div class="lc-actions">
+            <button type="button" class="quick-kit w ${m.userTeam === 'white' ? 'sel' : ''}" data-qjoin="${m.id}:white">
+              ${I.jersey} Blanco ${m.teamWhite.length}/${m.maxPerTeam}
+            </button>
+            <button type="button" class="quick-kit n ${m.userTeam === 'navy' ? 'sel' : ''}" data-qjoin="${m.id}:navy">
+              ${I.jersey} Azul ${m.teamNavy.length}/${m.maxPerTeam}
+            </button>
+            <button type="button" class="quick-chat" data-open="${m.id}" aria-label="Abrir chat">
+              ${I.chat}<span>${m.chat.length}</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      box.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openDetail(el.dataset.open)));
+      box.querySelectorAll('[data-qjoin]').forEach(btn => btn.addEventListener('click', () => {
+        const [id, team] = btn.dataset.qjoin.split(':');
+        const m = matches.find(x => x.id === id);
+        const nextTeam = m.userTeam === team ? null : team;
+        const res = window.PistaStore.joinTeam(matches, id, nextTeam);
+        if (!res.ok) return toast(res.reason);
+        toast(nextTeam === null ? 'Plaza liberada' : nextTeam === 'white' ? 'Unido al Equipo Blanco' : 'Unido al Equipo Azul oscuro');
+        renderFeed();
+      }));
+    }
+
+    function openDetail(id) {
+      st.openId = id;
+      renderDetail();
+      const ov = document.getElementById('detailOv');
+      ov.classList.add('open');
+      ov.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDetail() {
+      const ov = document.getElementById('detailOv');
+      ov.classList.remove('open');
+      ov.setAttribute('aria-hidden', 'true');
+      st.openId = null;
+      renderAll();
+    }
+
+    function renderDetail() {
+      const m = matches.find(x => x.id === st.openId);
+      if (!m) return;
+      document.getElementById('dTitle').textContent = m.title;
+      document.getElementById('dSub').textContent = `${m.time} · ${m.venue}`;
+      const body = document.getElementById('dBody');
+      body.innerHTML = `
+        ${m.alert ? `
+          <div class="big-alert ${m.alert.level}">
+            ${m.alert.level === 'cancelled' ? I.cancel : I.rain}
+            <div>
+              <strong>${m.alert.title}</strong>
+              <p>${m.alert.message}</p>
+            </div>
+          </div>` : ''}
+
+        <div class="card">
+          <h4>Vestuario · Blanco vs Azul oscuro</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <button type="button" class="quick-kit w ${m.userTeam === 'white' ? 'sel' : ''}" style="height:46px;" data-join="white">${I.jersey} Blanco (${m.teamWhite.length}/${m.maxPerTeam})</button>
+            <button type="button" class="quick-kit n ${m.userTeam === 'navy' ? 'sel' : ''}" style="height:46px;" data-join="navy">${I.jersey} Azul (${m.teamNavy.length}/${m.maxPerTeam})</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:var(--ink-2);">
+            <div>${m.teamWhite.join(', ') || 'Sin jugadores'}</div>
+            <div>${m.teamNavy.join(', ') || 'Sin jugadores'}</div>
+          </div>
+          <p style="font-size:12px;color:var(--ink-2);margin:10px 0 0;">Ven conjuntado con el color elegido; el organizador lleva petos de respaldo.</p>
+        </div>
+
+        <div class="card">
+          <h4>Alquiler de cancha y reglas</h4>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--ink-2);">${m.courtNote}</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px;">
+            ${m.rules.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Simular aviso de organizador</h4>
+          <div class="sim-bar">
+            <button type="button" class="s-btn w" data-sim="rain">Avisar lluvia</button>
+            <button type="button" class="s-btn d" data-sim="cancel">Cancelar</button>
+            <button type="button" class="s-btn" data-sim="clear">Pista seca</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Chat del partido (${m.chat.length})</h4>
+          <div class="chat-list">
+            ${m.chat.map(c => `
+              <div class="c-msg ${c.type}">
+                <div class="c-meta"><span>${c.sender}</span><span>${c.time}</span></div>
+                <div>${c.text}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll('[data-join]').forEach(b => b.addEventListener('click', () => {
+        const res = window.PistaStore.joinTeam(matches, m.id, b.dataset.join);
+        if (!res.ok) return toast(res.reason);
+        toast(res.team === 'white' ? 'En Equipo Blanco' : 'En Azul oscuro');
+        renderDetail();
+      }));
+
+      body.querySelectorAll('[data-sim]').forEach(b => b.addEventListener('click', () => {
+        window.PistaStore.triggerAlert(matches, m.id, b.dataset.sim);
+        toast('Aviso enviado a todos');
+        renderDetail();
+      }));
+    }
+
+    document.getElementById('weekSel').addEventListener('change', e => {
+      st.week = e.target.value;
+      st.day = window.PISTA_WEEKS.find(x => x.id === st.week).days[0].id;
+      renderAll();
+    });
+    document.getElementById('rainOnlyBtn').addEventListener('click', () => { st.alertsOnly = !st.alertsOnly; renderAll(); });
+    document.getElementById('closeDetail').addEventListener('click', closeDetail);
+
+    document.getElementById('chatForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      if (!st.openId || !inp.value.trim()) return;
+      window.PistaStore.addMessage(matches, st.openId, inp.value, 'normal');
+      inp.value = '';
+      renderDetail();
+      document.getElementById('dBody').scrollTop = 99999;
+    });
+
+    const cbg = document.getElementById('createBg');
+    document.getElementById('openCreate').addEventListener('click', () => cbg.classList.add('open'));
+    document.getElementById('closeCreate').addEventListener('click', () => cbg.classList.remove('open'));
+    cbg.addEventListener('click', e => { if (e.target === cbg) cbg.classList.remove('open'); });
+    document.getElementById('createForm').addEventListener('submit', e => {
+      e.preventDefault();
+      window.PistaStore.createMatch(matches, {
+        sport: document.getElementById('vSport').value,
+        surface: document.getElementById('vSurf').value,
+        title: document.getElementById('vTitle').value,
+        time: document.getElementById('vTime').value,
+        maxPerTeam: document.getElementById('vMax').value,
+        venue: document.getElementById('vVenue').value,
+        district: 'Madrid',
+        rules: document.getElementById('vRules').value,
+        week: st.week,
+        day: st.day
+      });
+      cbg.classList.remove('open');
+      e.target.reset();
+      toast('Partido creado');
+      renderAll();
+    });
+
+    function renderAll() { renderControls(); renderFeed(); }
+    renderAll();
+  </script>
+</body>
+</html>

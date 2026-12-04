@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#F7F7F5" />
-  <title>PistaYa · Comparador de 3 Pilotos Android</title>
+  <title>PistaYa · Comparador de 6 Pilotos Android</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -27,13 +27,13 @@
       line-height: 1.5;
     }
     .wrap {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 40px 20px 64px;
     }
     header {
-      max-width: 680px;
-      margin-bottom: 36px;
+      max-width: 720px;
+      margin-bottom: 32px;
     }
     h1 {
       margin: 0 0 10px;
@@ -42,11 +42,16 @@
       letter-spacing: -0.025em;
       line-height: 1.15;
     }
-    header p {
-      margin: 0;
+    header p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+    .group-title {
+      font-size: 14px;
+      font-weight: 600;
       color: var(--ink-2);
-      font-size: 15px;
+      margin: 28px 0 14px;
     }
+    .group-title:first-of-type { margin-top: 0; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -65,7 +70,7 @@
       .pilot-card:hover { transform: translateY(-2px); border-color: rgba(22,24,23,0.22); }
     }
     .swatch-bar {
-      height: 84px;
+      height: 80px;
       padding: 16px 20px;
       display: flex;
       align-items: flex-end;
@@ -73,8 +78,11 @@
     }
     .swatch-bar.p1 { background: #114232; color: #F8FAF9; }
     .swatch-bar.p2 { background: #0D1117; color: #F1F5F9; }
-    .swatch-bar.p3 { background: #EFE8DC; color: #1C1917; border-bottom: 1px solid var(--border); }
-    .swatch-title { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+    .swatch-bar.p3 { background: #E6EBF0; color: #171A1F; border-bottom: 1px solid var(--border); }
+    .swatch-bar.p4 { background: #FFFFFF; color: #111315; border-bottom: 2px solid #1D4ED8; }
+    .swatch-bar.p5 { background: #0F172A; color: #F8FAFC; }
+    .swatch-bar.p6 { background: #10141D; color: #38BDF8; }
+    .swatch-title { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
     .swatch-tag { font-size: 12px; opacity: 0.85; font-weight: 500; }
 
     .p-body {
@@ -82,13 +90,9 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 14px;
+      gap: 12px;
     }
-    .p-desc {
-      margin: 0;
-      color: var(--ink-2);
-      font-size: 14px;
-    }
+    .p-desc { margin: 0; color: var(--ink-2); font-size: 14px; }
     .p-list {
       margin: 0;
       padding-left: 18px;
@@ -96,28 +100,28 @@
       font-size: 13px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
-    .p-actions {
-      margin-top: auto;
-      padding-top: 8px;
-    }
+    .p-actions { margin-top: auto; padding-top: 8px; }
     .open-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: 46px;
+      height: 44px;
       border-radius: 12px;
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
-      transition: transform 110ms var(--ease-out), opacity 140ms var(--ease-out);
+      transition: transform 110ms var(--ease-out);
     }
     .open-btn:active { transform: scale(0.98); }
     .open-btn.p1 { background: #114232; color: #FFFFFF; }
     .open-btn.p2 { background: #0D1117; color: #F59E0B; }
-    .open-btn.p3 { background: #B45309; color: #FFFDF9; }
+    .open-btn.p3 { background: #B45309; color: #FFFFFF; }
+    .open-btn.p4 { background: #1D4ED8; color: #FFFFFF; }
+    .open-btn.p5 { background: #047857; color: #FFFFFF; }
+    .open-btn.p6 { background: #182030; color: #38BDF8; }
 
     .note {
       margin-top: 32px;
@@ -134,10 +138,62 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>PistaYa · 3 Pilotos Interactivos</h1>
-      <p>Tres propuestas visuales y estructurales para la app Android de partidos por deporte, semana y hora. Todas son 100% interactivas: filtra por deporte, cambia entre esta semana y la siguiente, elige equipo Blanco o Azul oscuro, prueba el chat y simula avisos urgentes de lluvia o cancelación.</p>
+      <h1>PistaYa · 6 Pilotos Interactivos</h1>
+      <p>Seis propuestas distintas en paleta, estructura, densidad y navegación para la app Android de partidos por deporte, semana y hora. Todos son 100% interactivos con filtro de deporte, esta semana y la siguiente, selección Blanco vs Azul oscuro, chat y simulador de avisos urgentes de lluvia o cancelación.</p>
     </header>
 
+    <div class="group-title">Tanda 2 · 3 nuevos diseños</div>
+    <section class="grid">
+      <article class="pilot-card">
+        <div class="swatch-bar p4">
+          <span class="swatch-title">4. Línea de Banda</span>
+          <span class="swatch-tag">Editorial · Sin tarjetas</span>
+        </div>
+        <div class="p-body">
+          <p class="p-desc">Diseño suizo limpio sobre blanco puro con líneas divisorias, matriz 3×2 de deportes sin scroll y detalle dividido en dos pestañas (Ficha y equipos | Chat y avisos).</p>
+          <ul class="p-list">
+            <li>Acento azul federativo y tipografía Archivo + Fira Code.</li>
+            <li>Chat en pantalla completa con alerta fija en cabecera.</li>
+            <li>Alta densidad para escanear muchos horarios rápido.</li>
+          </ul>
+          <div class="p-actions"><a class="open-btn p4" href="./piloto-4/index.html">Abrir Piloto 4</a></div>
+        </div>
+      </article>
+
+      <article class="pilot-card">
+        <div class="swatch-bar p5">
+          <span class="swatch-title">5. Vestuario</span>
+          <span class="swatch-tag">Un toque · Filtro lluvia</span>
+        </div>
+        <div class="p-body">
+          <p class="p-desc">Cabecera oscura de estadio sobre fondo verde mineral claro. Permite apuntarse a Blanco o Azul oscuro directamente desde el listado con un toque y filtrar solo partidos con avisos.</p>
+          <ul class="p-list">
+            <li>Botones rápidos Blanco / Azul en cada tarjeta del horario.</li>
+            <li>Filtro instantáneo «Avisos» para ver partidos afectados por lluvia.</li>
+            <li>Tipografía Sora y acento verde esmeralda.</li>
+          </ul>
+          <div class="p-actions"><a class="open-btn p5" href="./piloto-5/index.html">Abrir Piloto 5</a></div>
+        </div>
+      </article>
+
+      <article class="pilot-card">
+        <div class="swatch-bar p6">
+          <span class="swatch-title">6. Pista Rápida</span>
+          <span class="swatch-tag">Semana entera · Sheet</span>
+        </div>
+        <div class="p-body">
+          <p class="p-desc">Tema oscuro índigo con scroll continuo de toda la semana agrupado por días fijos, barra de progreso de plazas por color y detalle desplegable en bottom sheet.</p>
+          <ul class="p-list">
+            <li>Ves toda la semana sin pulsar día por día.</li>
+            <li>Barra visual Blanco/Azul de ocupación en cada partido.</li>
+            <li>Acceso directo al chat en un toque desde la tarjeta.</li>
+          </ul>
+          <div class="p-actions"><a class="open-btn p6" href="./piloto-6/index.html">Abrir Piloto 6</a></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="group-title">Tanda 1 · Primeros 3 diseños</div>
     <section class="grid">
       <article class="pilot-card">
         <div class="swatch-bar p1">
@@ -145,15 +201,8 @@
           <span class="swatch-tag">Luz de día · Horario</span>
         </div>
         <div class="p-body">
-          <p class="p-desc">Lectura rápida en exterior antes de salir a jugar. Prioriza la columna horaria izquierda y el reparto visual de camisetas Blanco vs Azul oscuro en cada partido.</p>
-          <ul class="p-list">
-            <li>Paleta clara verde césped y blanco tiza con alto contraste.</li>
-            <li>Cuadrícula temporal por hora con barra dual de equipos.</li>
-            <li>Cabecera de alerta de lluvia/cancelación integrada en tarjeta y detalle.</li>
-          </ul>
-          <div class="p-actions">
-            <a class="open-btn p1" href="./piloto-1/index.html">Abrir Piloto 1</a>
-          </div>
+          <p class="p-desc">Paleta clara verde césped y blanco tiza con columna horaria izquierda y barra dual de camisetas Blanco vs Azul oscuro.</p>
+          <div class="p-actions"><a class="open-btn p1" href="./piloto-1/index.html">Abrir Piloto 1</a></div>
         </div>
       </article>
 
@@ -163,39 +212,25 @@
           <span class="swatch-tag">Modo oscuro · Focos</span>
         </div>
         <div class="p-body">
-          <p class="p-desc">Pensado para ligas y pachangas de tarde-noche. Incluye cinta superior permanente de avisos meteorológicos críticos y tarjetas tipo marcador compacto.</p>
-          <ul class="p-list">
-            <li>Tema oscuro nativo en pizarra nocturna y acento ámbar.</li>
-            <li>Cinta superior de alertas urgentes accesible con un toque.</li>
-            <li>Horas y plazas en tipografía condensada tabular de lectura rápida.</li>
-          </ul>
-          <div class="p-actions">
-            <a class="open-btn p2" href="./piloto-2/index.html">Abrir Piloto 2</a>
-          </div>
+          <p class="p-desc">Tema oscuro en pizarra nocturna y acento ámbar con cinta superior fija de alertas de lluvia o cancelación.</p>
+          <div class="p-actions"><a class="open-btn p2" href="./piloto-2/index.html">Abrir Piloto 2</a></div>
         </div>
       </article>
 
       <article class="pilot-card">
         <div class="swatch-bar p3">
           <span class="swatch-title">3. Club Local</span>
-          <span class="swatch-tag">Tonal cálido · Material 3</span>
+          <span class="swatch-tag">Tonal · Material 3</span>
         </div>
         <div class="p-body">
-          <p class="p-desc">Enfoque de club de barrio con navegación inferior Material 3, agrupación por franja (Mañana, Tarde, Noche) y selector de equipos sobre una pista visual dividida en dos mitades.</p>
-          <ul class="p-list">
-            <li>Superficies cálidas tono arena y acento terracota.</li>
-            <li>Vista de pista dividida Blanco vs Azul oscuro dentro del detalle.</li>
-            <li>Barra inferior con pestaña dedicada a «Mis plazas» y creación directa.</li>
-          </ul>
-          <div class="p-actions">
-            <a class="open-btn p3" href="./piloto-3/index.html">Abrir Piloto 3</a>
-          </div>
+          <p class="p-desc">Navegación inferior Material 3, bloques Mañana/Tarde/Noche y vista de pista dividida en dos mitades para elegir equipo.</p>
+          <div class="p-actions"><a class="open-btn p3" href="./piloto-3/index.html">Abrir Piloto 3</a></div>
         </div>
       </article>
     </section>
 
     <div class="note">
-      <strong>Nota para las pruebas:</strong> Los 3 pilotos comparten persistencia local en el navegador (<code>localStorage</code>). Puedes apuntarte a un partido, escribir en el chat o usar los botones de <strong>Simular aviso de organizador</strong> (lluvia / cancelar / pista seca) dentro de cualquier partido para comprobar la visibilidad de las modificaciones.
+      <strong>Nota:</strong> Los 6 pilotos comparten el mismo estado local (<code>localStorage</code>), así que puedes apuntarte a un partido o simular una alerta de lluvia en uno y ver cómo se muestra en los demás.
     </div>
   </div>
 </body>
